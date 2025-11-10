@@ -14,6 +14,8 @@ class Ticket extends Model implements HasMedia
     /** @use HasFactory<TicketFactory> */
     use HasFactory, InteractsWithMedia;
 
+
+
     public function customer() : BelongsTo
     {
         return $this->belongsTo(Customer::class);

@@ -17,4 +17,13 @@ class TicketService
             default => 'Unknown',
         };
     }
+
+    public static function statusList()
+    {
+        return [
+            self::STATUS_NEW => 'New',
+            self::STATUS_IN_PROGRESS => 'In Progress',
+            self::STATUS_CLOSED => 'Closed',
+        ];
+    }
 }

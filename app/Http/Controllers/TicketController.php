@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Resources\TicketResource;
+use App\Http\Requests\TicketUpdateRequest;
 use App\Models\Ticket;
 use App\Services\TicketService;
-use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class TicketController extends Controller
 {
@@ -23,25 +23,38 @@ class TicketController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Ticket $ticket)
+    public function show($id)
     {
-        //
+        $ticket = Ticket::find($id);
+        return view('tickets.show',[
+            'ticket' => $ticket,
+            'files' => $ticket->getMedia('customer')
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Ticket $ticket)
+    public function edit($id)
     {
-        //
+        $ticket = Ticket::find($id);
+        return view('tickets.edit',[
+            'ticket' => $ticket,
+            'files' => $ticket->getMedia('customer'),
+            'statusList' => TicketService::statusList()
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Ticket $ticket)
+    public function update(TicketUpdateRequest $request, $id)
     {
-        //
+        $ticket = Ticket::find($id);
+        $ticket->status = $request->status;
+        $ticket->manager_worked_at = Carbon::now();
+        $ticket->save();
+        return redirect()->route('tickets.show',$ticket->id);
     }
 
 }
