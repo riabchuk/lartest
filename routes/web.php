@@ -4,6 +4,18 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/test', function () {
+    return view('test');
+})->name('test');
+
+Route::get('/widget', function () {
+    return view('widget.index');
+})->name('widget');
+
+Route::post('/api/ticket', function () {
+    return "";
+})->name('api.ticket');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
