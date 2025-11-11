@@ -21,7 +21,10 @@ class TicketResource extends JsonResource
             'description' => $this->description,
             'status'=>TicketService::statusName($this->status),
             'manager_worked_at'=>Carbon::parse($this->manager_worked_at)->format('d.m.Y H:i'),
+            'created_at'=>$this->created_at,
             'customer_name'=>$this->customer?->name,
+            'customer_phone'=>$this->customer?->phone,
+            'customer_email'=>$this->customer?->email,
         ];
     }
 }

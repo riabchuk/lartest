@@ -12,10 +12,6 @@ Route::get('/widget', function () {
     return view('widget.index');
 })->name('widget');
 
-Route::post('/api/ticket', function () {
-    return "";
-})->name('api.ticket');
-
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

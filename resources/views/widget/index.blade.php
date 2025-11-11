@@ -11,7 +11,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="font-sans antialiased">
-    <form action="{{route('api.ticket')}}" method="post" id="ticket">
+    <form action="{{ url('/api/ticket') }}" method="post" id="ticket">
         <div class="mb-3">
             <label for="name" class="form-label">Name</label>
             <input class="form-control" id="name" placeholder="name" required>

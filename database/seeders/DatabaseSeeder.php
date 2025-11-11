@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
 
         foreach (Ticket::all() as $ticket) {
             $img = 'img/'.rand(1,3).'.jpg';
-            $ticket->addMedia(public_path($img))->preservingOriginal()->toMediaCollection('customer');
+            $ticket->addMedia(public_path($img))->preservingOriginal()->toMediaCollection('tickets');
         }
     }
 }
