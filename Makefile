@@ -28,3 +28,10 @@ seed-db:
 
 fresh-db:
 	vendor/bin/sail artisan migrate:fresh
+
+npm-install:
+	vendor/bin/sail npm install
+
+npm-build:
+	vendor/bin/sail npm run build
+
