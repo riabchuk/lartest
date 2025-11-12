@@ -55,8 +55,8 @@ class TicketService
         if (!$res) {
             return false;
         }
-        if ($request->hasFile('attachments')) {
-            $ticket->addMedia($request->file('attachments'))->toMediaCollection('tickets');
+        if ($request->hasFile('attachment')) {
+            $ticket->addMedia($request->file('attachment'))->toMediaCollection('tickets');
         }
         return true;
     }
