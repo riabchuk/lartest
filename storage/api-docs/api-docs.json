@@ -1,0 +1,196 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Tickets",
+        "description": "Descrirption",
+        "contact": {
+            "email": "admin@admin.com"
+        },
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/tickets": {
+            "post": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Create ticket",
+                "description": "Create ticket",
+                "operationId": "dfc01552ac66b35e6d09fa0f0d6dc00f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "phone",
+                                    "title",
+                                    "description"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Name"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "admin@admin.com"
+                                    },
+                                    "phone": {
+                                        "type": "string",
+                                        "example": "+380671234567"
+                                    },
+                                    "title": {
+                                        "type": "string",
+                                        "example": "Title"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "example": "Description"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Ticket created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Ticket Created Successfully"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Error create ticket",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "errors": {
+                                            "type": "object",
+                                            "example": {
+                                                "name": [
+                                                    "name is required"
+                                                ],
+                                                "email": [
+                                                    "is not email format "
+                                                ],
+                                                "message": [
+                                                    "Ticket Create Failed"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/tickets/statistics/{period}": {
+            "get": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Get statistics",
+                "description": "statistics: today, week або month.",
+                "operationId": "a48f0476a5b31d7e64fe537ec03801a7",
+                "parameters": [
+                    {
+                        "name": "period",
+                        "in": "path",
+                        "description": "Period statistics",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "today",
+                                "week",
+                                "month"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list tickets",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "title": {
+                                                "type": "string",
+                                                "example": "title"
+                                            },
+                                            "description": {
+                                                "type": "string",
+                                                "example": "description"
+                                            },
+                                            "status": {
+                                                "type": "string",
+                                                "example": "Open"
+                                            },
+                                            "manager_worked_at": {
+                                                "type": "string",
+                                                "example": "12.11.2025 14:33"
+                                            },
+                                            "created_at": {
+                                                "type": "string",
+                                                "example": "2025-11-12T10:33:21.000000Z"
+                                            },
+                                            "customer_name": {
+                                                "type": "string",
+                                                "example": "name"
+                                            },
+                                            "customer_phone": {
+                                                "type": "string",
+                                                "example": "+380671234567"
+                                            },
+                                            "customer_email": {
+                                                "type": "string",
+                                                "example": "admin@admin.com"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Tickets",
+            "description": "Tickets"
+        }
+    ]
+}
